@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "revenue_state",
   "position": {
-    "x": 23.880597014925371,
-    "y": 2043.2835820895521,
+    "x": 24,
+    "y": 925,
     "z": 15000,
-    "height": 307.46268656716416,
-    "width": 1231.3432835820895,
+    "height": 140,
+    "width": 1872,
     "tabOrder": 23000
   },
   "visual": {
