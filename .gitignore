@@ -1,0 +1,39 @@
+# Python cache and temporary files
+__pycache__/
+*.py[cod]
+*.log
+.venv/
+venv/
+
+# Power BI temporary files
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+
+# Local datasets - do not upload
+Dataset/
+cleaned_data/
+
+# Backups and old versions
+backups/
+Dashboard_AutoBackup_*/
+Before_KMeans_Resize_*/
+*_bkp/
+*_OLD/
+
+# Local Power BI backup file
+Ecommerce_Analytics_Dashboard.pbix
+
+# Temporary and backup files
+*.bak
+*.tmp
+*.old
+# Nested Power BI temporary files and backups
+**/.pbi/
+**/*backup*/
+**/page_before_*.json
+# Root-level intermediate Power BI files
+/clean_orders_before_delivery_timing.tmdl
+/customer_segments_before_expression_fix.tmdl
+/customer_segments_before_indent_fix.tmdl
+/customer_segments_before_purchase_type.tmdl
+/custom_navy_teal_theme_before_visual_fix.json
