@@ -1,0 +1,60 @@
+table clean_payments
+	lineageTag: 1ecf990f-13e4-4cee-b7ac-38b4d46caeea
+
+	column order_id
+		dataType: string
+		lineageTag: f799b1c7-cc17-4cbc-a59d-6e2d3d23c57c
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_sequential
+		dataType: int64
+		formatString: 0
+		lineageTag: 675830c6-6fd3-4ffa-8a6a-1b082b702aa3
+		summarizeBy: sum
+		sourceColumn: payment_sequential
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_type
+		dataType: string
+		lineageTag: 684be4d6-6fbe-4e0f-9b74-2d032222bfbb
+		summarizeBy: none
+		sourceColumn: payment_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_installments
+		dataType: int64
+		formatString: 0
+		lineageTag: 979935bf-b08d-4510-ad33-d2f2cda0c77f
+		summarizeBy: sum
+		sourceColumn: payment_installments
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_value
+		dataType: double
+		lineageTag: 7e437fe4-b953-482f-beb7-b45d3ffcfd55
+		summarizeBy: sum
+		sourceColumn: payment_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition clean_payments = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\ayush\Ecommerce_Analytics_Project\cleaned_data\clean_payments.csv"),[Delimiter=",", Columns=5, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"order_id", type text}, {"payment_sequential", Int64.Type}, {"payment_type", type text}, {"payment_installments", Int64.Type}, {"payment_value", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,94 @@
+table customer_segments
+	lineageTag: 4b02bdb7-9c14-4f53-b9a5-1a4cdeed1a23
+
+	measure 'Segment Customers' = DISTINCTCOUNT(customer_segments[customer_unique_id])
+		formatString: #,0
+		lineageTag: 87de951f-68fb-43c4-bb1d-a6e6d7436ca7
+
+	column customer_unique_id
+		dataType: string
+		lineageTag: 4b02bdb7-9c14-4f53-b9a5-1a4cdeed1a24
+		summarizeBy: none
+		sourceColumn: customer_unique_id
+
+	column last_purchase_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 4b02bdb7-9c14-4f53-b9a5-1a4cdeed1a25
+		summarizeBy: none
+		sourceColumn: last_purchase_date
+
+	column frequency
+		dataType: int64
+		lineageTag: 4b02bdb7-9c14-4f53-b9a5-1a4cdeed1a26
+		summarizeBy: sum
+		sourceColumn: frequency
+
+	column monetary
+		dataType: double
+		formatString: R$ #,##0.00
+		lineageTag: 4b02bdb7-9c14-4f53-b9a5-1a4cdeed1a27
+		summarizeBy: sum
+		sourceColumn: monetary
+
+	column recency
+		dataType: int64
+		lineageTag: 4b02bdb7-9c14-4f53-b9a5-1a4cdeed1a28
+		summarizeBy: average
+		sourceColumn: recency
+
+	column R_score
+		dataType: int64
+		lineageTag: 4b02bdb7-9c14-4f53-b9a5-1a4cdeed1a29
+		summarizeBy: average
+		sourceColumn: R_score
+
+	column F_score
+		dataType: int64
+		lineageTag: 4b02bdb7-9c14-4f53-b9a5-1a4cdeed1a30
+		summarizeBy: average
+		sourceColumn: F_score
+
+	column M_score
+		dataType: double
+		lineageTag: 4b02bdb7-9c14-4f53-b9a5-1a4cdeed1a31
+		summarizeBy: average
+		sourceColumn: M_score
+
+	column RFM_Score
+		dataType: double
+		lineageTag: 4b02bdb7-9c14-4f53-b9a5-1a4cdeed1a32
+		summarizeBy: none
+		sourceColumn: RFM_Score
+
+	column customer_segment
+		dataType: string
+		lineageTag: 4b02bdb7-9c14-4f53-b9a5-1a4cdeed1a33
+		summarizeBy: none
+		sourceColumn: customer_segment
+
+	column KMeans_Cluster
+		dataType: double
+		lineageTag: 4b02bdb7-9c14-4f53-b9a5-1a4cdeed1a34
+		summarizeBy: none
+		sourceColumn: KMeans_Cluster
+
+	column KMeans_Segment
+		dataType: string
+		lineageTag: 4b02bdb7-9c14-4f53-b9a5-1a4cdeed1a35
+		summarizeBy: none
+		sourceColumn: KMeans_Segment
+
+	partition customer_segments = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\ayush\Ecommerce_Analytics_Project\cleaned_data\customer_kmeans_segments.csv"), [Delimiter=",", Columns=12, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"customer_unique_id", type text}, {"last_purchase_date", type datetime}, {"frequency", Int64.Type}, {"monetary", type number}, {"recency", Int64.Type}, {"R_score", Int64.Type}, {"F_score", Int64.Type}, {"M_score", type number}, {"RFM_Score", type number}, {"customer_segment", type text}, {"KMeans_Cluster", type number}, {"KMeans_Segment", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
