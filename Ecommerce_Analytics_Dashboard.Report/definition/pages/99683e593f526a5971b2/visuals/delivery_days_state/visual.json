@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "delivery_days_state",
   "position": {
-    "x": 639.795918367347,
-    "y": 1769.387755102041,
+    "x": 976,
+    "y": 395,
     "z": 1000,
-    "height": 264.28571428571428,
-    "width": 617.34693877551024,
+    "height": 122,
+    "width": 920,
     "tabOrder": 22000
   },
   "visual": {
