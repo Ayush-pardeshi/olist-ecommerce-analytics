@@ -1,12 +1,12 @@
 # Olist E-Commerce Analytics
 
-An end-to-end e-commerce analytics portfolio project using **Python, MySQL, Power BI, and a local AI assistant**. The project analyzes sales performance, customer behavior, delivery operations, product categories, and customer reviews using the Olist Brazilian E-Commerce dataset.
+An end-to-end e-commerce analytics portfolio project using **Python, MySQL, Power BI, and a local AI assistant**. This project analyzes sales performance, customer behavior, delivery operations, product categories, and customer reviews using the Olist Brazilian E-Commerce Public Dataset.
 
 ## Project Overview
 
-The goal is to turn raw e-commerce data into actionable business insights through a reproducible analytics workflow.
+The goal is to transform raw e-commerce data into actionable business insights through a reproducible analytics workflow involving data cleaning, SQL analysis, customer segmentation, interactive dashboards, and AI-assisted business explanations.
 
-### Technology Stack
+## Technology Stack
 
 - **Python:** Data loading, cleaning, analysis, RFM analysis, and customer segmentation.
 - **Pandas & NumPy:** Data manipulation and numerical analysis.
@@ -30,15 +30,13 @@ Cleaned CSV Files
        +----------------------+
        |                      |
        v                      v
-     MySQL                Power BI
+     MySQL                 Power BI
        |                      |
        v                      v
- SQL Business Analysis   Interactive Dashboard
+SQL Business Analysis   Interactive Dashboard
        |
        v
 Customer & Sales Insights
-
-Analytics Results
        |
        v
 Python Analytics Engine
@@ -76,6 +74,10 @@ olist-ecommerce-analytics/
 |       |-- 03_customer_analysis.sql
 |       |-- 04_products_and_reviews.sql
 |
+|-- screenshots/
+|   |-- dashboard_overview.png
+|   |-- detailed_analysis.png
+|
 |-- requirements.txt
 |-- .gitignore
 |-- README.md
@@ -87,7 +89,7 @@ This project uses the **Olist Brazilian E-Commerce Public Dataset**.
 
 The raw dataset is not included in this repository because of its size and to keep the repository focused on source code and project deliverables.
 
-Obtain the dataset separately from Kaggle:
+Download the dataset from Kaggle:
 
 [Olist Brazilian E-Commerce Public Dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce)
 
@@ -173,7 +175,21 @@ See `SQL/README.md` for additional SQL instructions.
 
 ## Power BI Dashboard
 
-The dashboard is provided as a **Power BI Project (PBIP)** with its report and semantic model source files.
+The project includes an interactive Power BI dashboard provided as a **Power BI Project (PBIP)** with its report and semantic model source files.
+
+### E-Commerce Performance Dashboard – Overview
+
+The overview page presents key business performance indicators, sales trends, order status, category revenue, and revenue by state.
+
+![Dashboard Overview](screenshots/dashboard_overview.png)
+
+### Detailed Analysis
+
+The detailed analysis page explores payment methods, customer reviews, RFM segments, K-Means customer clusters, purchase types, and delivery performance.
+
+![Detailed Analysis](screenshots/detailed_analysis.png)
+
+### Open the Dashboard
 
 Open `Ecommerce_Analytics_Dashboard.pbip` using Power BI Desktop.
 
@@ -183,14 +199,14 @@ The binary `.pbix` file and local Power BI cache files are intentionally exclude
 
 ## AI Analytics Assistant
 
-The project includes a command-line analytics assistant.
+The project includes a command-line analytics assistant that combines calculated business metrics with natural-language explanations.
 
 It uses two components:
 
-- **Python analytics engine:** Calculates metrics from prepared project data and produces structured results.
-- **Ollama local language model:** Converts analytical results into natural-language business explanations.
+- **Python Analytics Engine:** Calculates metrics from prepared project data and produces structured results.
+- **Ollama Local Language Model:** Converts analytical results into natural-language business explanations.
 
-### Run the assistant
+### Run the Assistant
 
 Install Ollama and download the model:
 

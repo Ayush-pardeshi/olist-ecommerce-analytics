@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "payment_mix",
   "position": {
-    "x": 24,
-    "y": 100,
+    "x": 30.357142857142854,
+    "y": 155.35714285714283,
     "z": 13000,
-    "height": 210,
-    "width": 920,
+    "height": 344.64285714285711,
+    "width": 455.35714285714283,
     "tabOrder": 10000
   },
   "visual": {

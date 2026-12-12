@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "586bfae5f6111c84a1e4",
+  "displayName": "E-Commerce Performance Dashboard",
+  "displayOption": "FitToWidth",
+  "height": 2350,
+  "width": 1280
+}
