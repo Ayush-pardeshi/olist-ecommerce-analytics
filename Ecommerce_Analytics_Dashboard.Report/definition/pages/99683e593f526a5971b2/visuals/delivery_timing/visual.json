@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "delivery_timing",
   "position": {
-    "x": 23.469387755102041,
-    "y": 1769.387755102041,
+    "x": 24,
+    "y": 395,
     "z": 2000,
-    "height": 264.28571428571428,
-    "width": 600,
+    "height": 122,
+    "width": 920,
     "tabOrder": 21000
   },
   "visual": {
