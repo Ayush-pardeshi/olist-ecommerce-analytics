@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "rfm_segments",
   "position": {
-    "x": 639.795918367347,
-    "y": 1175.5102040816328,
+    "x": 976,
+    "y": 525,
     "z": 17000,
-    "height": 282.65306122448982,
-    "width": 600,
+    "height": 122,
+    "width": 920,
     "tabOrder": 18000
   },
   "visual": {
