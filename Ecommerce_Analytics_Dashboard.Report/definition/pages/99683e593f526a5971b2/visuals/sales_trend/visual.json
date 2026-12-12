@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "sales_trend",
   "position": {
-    "x": 23.469387755102041,
-    "y": 547.9591836734694,
+    "x": 24,
+    "y": 265,
     "z": 18000,
-    "height": 321.42857142857144,
-    "width": 600,
+    "height": 122,
+    "width": 920,
     "tabOrder": 13000
   },
   "visual": {
