@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "kpi_08",
   "position": {
-    "x": 947.9591836734694,
-    "y": 361.22448979591837,
+    "x": 1440,
+    "y": 178,
     "z": 11000,
-    "height": 146.9387755102041,
-    "width": 291.83673469387753,
+    "height": 72,
+    "width": 456,
     "tabOrder": 12000
   },
   "visual": {
