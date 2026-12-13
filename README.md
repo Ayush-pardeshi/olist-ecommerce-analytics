@@ -14,7 +14,7 @@ The goal is to transform raw e-commerce data into actionable business insights t
 - **Power BI:** Interactive business intelligence dashboard.
 - **DAX & Power Query:** Data modeling, measures, and transformations.
 - **Scikit-learn:** K-Means customer segmentation.
-- **Ollama:** Local language model used for natural-language business explanations.
+- **Ollama & Qwen 2.5 (0.5B):** Local language model for general business explanations.
 
 ## Project Architecture
 
@@ -42,7 +42,16 @@ Customer & Sales Insights
 Python Analytics Engine
        |
        v
-Local Ollama AI Assistant
+Structured Analytics Results (JSON)
+       |
+       v
+Local AI Analytics Assistant
+       |
+       +--------------------------+
+       |                          |
+       v                          v
+Python Rule-Based Answers    Ollama + Qwen
+(Recognized Questions)      (General Business Explanations)
 ```
 
 ## Repository Structure
@@ -77,6 +86,10 @@ olist-ecommerce-analytics/
 |-- screenshots/
 |   |-- dashboard_overview.png
 |   |-- detailed_analysis.png
+|   |-- ollama_model.png
+|   |-- ai_assistant_revenue.png
+|   |-- ai_assistant_delivery_insights.png
+|   |-- ai_assistant_qwen_insight.png
 |
 |-- requirements.txt
 |-- .gitignore
@@ -199,30 +212,87 @@ The binary `.pbix` file and local Power BI cache files are intentionally exclude
 
 ## AI Analytics Assistant
 
-The project includes a command-line analytics assistant that combines calculated business metrics with natural-language explanations.
+The project includes a command-line analytics assistant that combines Python-based analytical results with a locally running language model.
 
-It uses two components:
+### Technology
 
-- **Python Analytics Engine:** Calculates metrics from prepared project data and produces structured results.
-- **Ollama Local Language Model:** Converts analytical results into natural-language business explanations.
+- **Python Analytics Engine:** Calculates business metrics and saves structured results in JSON format.
+- **Python Rule-Based Logic:** Handles recognized analytical questions using predefined logic.
+- **Ollama:** Runs the language model locally.
+- **Qwen 2.5 (0.5B):** Generates natural-language explanations for general business questions.
 
-### Run the Assistant
+### How to Run
 
-Install Ollama and download the model:
+Ollama must be installed and running.
 
-```bash
+**1. Download the Qwen model**
+
+```cmd
 ollama pull qwen2.5:0.5b
 ```
 
-Make sure the Ollama service is running, then execute:
+**2. Verify the installed model**
 
-```bash
-py AI_Assistant/assistant.py
+```cmd
+ollama list
 ```
 
-The assistant uses the local Ollama API at `http://localhost:11434/api/chat`.
+**3. Generate analytical results**
 
-**No OpenAI API key or paid AI API is required.** The language model runs locally, so available hardware and memory can affect performance.
+Run the analytics engine:
+
+```cmd
+py AI_Assistant\analytics_engine.py
+```
+
+This calculates the analytical results and saves them to `AI_Assistant/analytics_results.json`.
+
+**4. Start the assistant**
+
+```cmd
+py AI_Assistant\assistant.py
+```
+
+The assistant uses the local Ollama API at `http://localhost:11434/api/chat` when a question requires a general business explanation.
+
+Type `exit` to close the assistant.
+
+### Example Questions
+
+- What is the total revenue?
+- What is the average order value?
+- What is the on-time delivery rate?
+- What is the average review score?
+- Explain how late deliveries affect customer satisfaction and suggest ways to improve delivery performance.
+- Explain the trade-offs between offering free shipping and faster delivery.
+
+### Screenshots
+
+**1. Ollama Model Verification**
+
+![Ollama model verification](screenshots/ollama_model.png)
+
+**2. AI Assistant – Revenue Analysis**
+
+![AI assistant revenue analysis](screenshots/ai_assistant_revenue.png)
+
+**3. Python-Based Delivery Analysis**
+
+![AI assistant delivery analysis](screenshots/ai_assistant_delivery_insights.png)
+
+**4. Qwen-Generated Business Insight**
+
+![Qwen-generated business insight](screenshots/ai_assistant_qwen_insight.png)
+
+### How It Works
+
+The analytics engine calculates project metrics and stores them in a JSON file. The assistant first uses predefined Python logic to answer recognized analytical questions using these results.
+
+When a question does not match the predefined analytical logic, the assistant uses Ollama with Qwen to generate a general business explanation.
+
+This separates calculated analytical findings from AI-generated explanations.
+
+**No paid OpenAI API key is required.** The language model runs locally, so available hardware and memory can affect performance.
 
 ## Key Analytical Findings
 
@@ -275,6 +345,7 @@ K-Means clustering is also used to identify distinct customer behavior and spend
 - Local Python, MySQL, Power BI Desktop, and Ollama installations are needed for the complete workflow.
 - The AI assistant explains calculated results; it does not independently validate the underlying business data.
 - Dashboard data-source paths may need to be updated when running the project on another machine.
+- General business explanations generated by the local language model may require human review.
 
 ## Future Improvements
 
